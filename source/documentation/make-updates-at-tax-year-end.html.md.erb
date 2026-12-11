@@ -8,15 +8,13 @@ description: How to enable MTD-compatible software to make updates at the end of
 
 # Making updates at the end of a tax year
 
-## Additional information
-
 If Making Tax Digital (MTD) customers are earning any type of income in addition to their self-employment and property income, they must report that to HMRC just as they would in their Self Assessment return.
 
 Your software should prompt customers to provide details about any additional income sources. If another software product does not support submission of any applicable additional income customers must be diverted to a channel where they can make their submission. For more information about which type of income to tell HMRC, refer to [Check if you need to tell HMRC about additional income (GOV.UK)](https://www.gov.uk/check-additional-income-tax).
 
 Customers who need to submit their additional income must do it before submitting their annual tax return. The following sections cover the different types of additional income and the endpoints needed to submit them in the software.
 
-### Construction Industry Scheme
+## Construction Industry Scheme
 
 Under the Construction Industry Scheme (CIS), [contractors](https://www.gov.uk/what-you-must-do-as-a-cis-contractor) deduct money from a [subcontractor's](https://www.gov.uk/what-you-must-do-as-a-cis-subcontractor) payments and send it to HM Revenue and Customs (HMRC).
 
@@ -29,7 +27,7 @@ Under Making Tax Digital for Income Tax, a customer can view what has been submi
 - [amend CIS deductions](#amend-cis-deductions)
 - [delete CIS deductions](#delete-cis-deductions)
 
-#### View CIS deductions
+### View CIS deductions
 
 A customer, at any time, can view a breakdown of all the CIS deductions that have been reported to HMRC by their contractors. In software, this is done by calling the [Retrieve CIS Deductions for Subcontractor](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/cis-deductions-api/3.0/oas/page#/paths/~1individuals~1deductions~1cis~1%7Bnino%7D~1current-position~1%7BtaxYear%7D~1%7Bsource%7D/get) endpoint.
 
@@ -40,28 +38,28 @@ When the customer submits quarterly updates to HMRC through their software, they
 
 If the customer does not agree with the amount the contractor has submitted to HMRC for any of their quarterly updates, HMRC advises them to query any discrepancies with their contractor.
 
-#### Create CIS deductions
+### Create CIS deductions
 
 At the end of the year, if the customer still does not agree with the CIS deductions amount the contractor has submitted to HMRC, they can submit what they believe to be the correct amount. This needs to be completed following the fourth quarterly update and before submitting an annual tax return. In software, this is done by calling the [Create CIS Deductions for Subcontractor](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/cis-deductions-api/3.0/oas/page#/paths/~1individuals~1deductions~1cis~1%7Bnino%7D~1amendments/post) endpoint. After successfully creating CIS deductions for the customer, the API returns a submission ID in the success response. This ID must be used to amend or delete CIS deductions in the future. A customer might also submit their CIS deductions amount if they find that no data from the contractor is included in the tax calculation.
 
 <a href="figures/cis-create-cis.svg" target="blank"><img src="figures/cis-create-cis.svg" alt="CIS create diagram" style="width:720px;" /></a>
 <a href="figures/cis-create-cis.svg" target="blank">Open the CIS create deduction diagram in a new tab</a>
 
-#### Amend CIS deductions
+### Amend CIS deductions
 
 If the customer has submitted a CIS deduction amount after the end of the year but later realises what they submitted was incorrect, they can provide the correct CIS deduction amount. This amendment should be done before submitting an annual tax return. In software, amending CIS deductions is done by calling the [Amend CIS Deductions for Subcontractor](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/cis-deductions-api/3.0/oas/page#/paths/~1individuals~1deductions~1cis~1%7Bnino%7D~1amendments~1%7BsubmissionId%7D/put) endpoint.
 
 <a href="figures/cis-amend-cis.svg" target="blank"><img src="figures/cis-amend-cis.svg" alt="CIS amend diagram" style="width:720px;" /></a>
 <a href="figures/cis-amend-cis.svg" target="blank">Open the CIS amend deduction diagram in a new tab</a>
 
-#### Delete CIS deductions
+### Delete CIS deductions
 
 If the customer has submitted a CIS deduction amount after the end of the year but later realises they did not pay any CIS deductions and what they submitted was incorrect, they can delete the amount. This deletion should be done before submitting an annual tax return. In software, deleting CIS deductions is done by calling the [Delete CIS Deductions for Subcontractor](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/cis-deductions-api/3.0/oas/page#/paths/~1individuals~1deductions~1cis~1%7Bnino%7D~1amendments~1%7BsubmissionId%7D/delete) endpoint.
 
 <a href="figures/cis-delete-cis.svg" target="blank"><img src="figures/cis-delete-cis.svg" alt="CIS delete diagram" style="width:720px;" /></a>
 <a href="figures/cis-delete-cis.svg" target="blank">Open the CIS delete deduction diagram in a new tab</a>
 
-### Employment income
+## Employment income
 
 A customer will have employment income if they work for an employer who deducts tax from their pay through Pay As You Earn (PAYE). A customer's earnings and tax deducted are sent to HMRC by their employer. This allows HMRC to hold an employment history for each customer. HMRC uses this information to calculate whether the correct PAYE tax has been paid at the end of the tax year. For more information about declaring employment income, refer to [Self Assessment: Employment (GOV.UK).](https://www.gov.uk/government/publications/self-assessment-employment-sa102)
 
@@ -73,7 +71,7 @@ Customers can continue to do this under Making Tax Digital (MTD). They can:
 - create and amend employment details submitted by them after the end of the tax year
 - delete employment details submitted by them after the end of the tax year
 
-#### View employment details
+### View employment details
 
 The following endpoints enable the customer to view different types of employment details:
 
@@ -90,7 +88,7 @@ The software can use the [Retrieve Other Employment Income](https://developer.se
 
 Employers will also submit financial details that form the customers earnings and deductions. In software, this information can be viewed using the [Retrieve an Employment and its Financial Details](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Employments/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D~1financial-details/get) endpoint. The endpoint contains details on taxable pay to date, [benefits in kind](https://www.gov.uk/tax-company-benefits), student loan deductions and the customer's off payroll working status for a specific employment.
 
-#### Off-payroll working (OPW) rules
+### Off-payroll working (OPW) rules
 
 Off-payroll working rules (IR35) govern how a worker (sometimes called a contractor) who is providing their services through an intermediary such as a personal service company, is treated in terms of their Income Tax and National Insurance. For more information about off-payroll working rules, refer to [Understanding off-payroll working (IR35)(GOV.UK)](https://www.gov.uk/guidance/understanding-off-payroll-working-ir35).
 
@@ -121,7 +119,7 @@ At the end of the tax year, if the customer thinks an employment is missing in d
 
 If a customer thinks that the financial details are incorrect for an employer in data held by HMRC, they can update it using the same endpoint. If the customer also thinks their non-financial details or other employment details are inaccurate, they can amend it. In software, this is done by calling the [Amend a Custom Employment](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Employments/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D/put) or [Create and Amend Other Employment Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Other-Employment-Income/paths/~1individuals~1employments-income~1other~1%7Bnino%7D~1%7BtaxYear%7D/put) endpoint respectively.
 
-#### Delete employment details
+### Delete employment details
 
 The following endpoints enable the customer to delete different types of employment details:
 
@@ -134,7 +132,7 @@ If a customer has incorrect employment details, they can delete them. This can b
 
 For some incorrect employment details held by HMRC, the customer can ask HMRC to ignore this information. In software, this is done by calling the [Ignore Employment](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Employments/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D~1ignore/post) endpoint. This action can be reversed by using the [Unignore Employment](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Employments/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D~1unignore/post) endpoint.
 
-### Employment expenses
+## Employment expenses
 
 Customers can claim tax relief on certain expenses related to their work. They can submit these expenses after the end of the tax year. For more information, refer to [Claim tax relief for your job expenses (GOV.UK).](https://www.gov.uk/tax-relief-for-employees)
 
@@ -161,7 +159,7 @@ Customers can also use their software to claim tax relief on other types of expe
 * [Create and Amend Other Expenses](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-expenses-api/3.0/oas/page#tag/Other-Expenses/paths/~1individuals~1expenses~1other~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Other Expenses](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-expenses-api/3.0/oas/page#tag/Other-Expenses/paths/~1individuals~1expenses~1other~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Members of Parliament (MPs) income
+## Members of Parliament (MPs) income
 
 MPs can sign up to Making Tax Digital for Income Tax. Software can use the standard employment API endpoints to submit their income.
 
@@ -175,7 +173,7 @@ Customers can use their software to submit information at the end of the tax yea
 * [Retrieve Non-PAYE Employment Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Non-PAYE-Employment-Income/paths/~1individuals~1employments-income~1non-paye~1%7Bnino%7D~1%7BtaxYear%7D/get)
 * [Delete Non-PAYE Employment Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Non-PAYE-Employment-Income/paths/~1individuals~1employments-income~1non-paye~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Dividends income
+## Dividends income
 
 Customers might get a dividend if they own shares in a company. They must pay tax on dividend income if it is above their personal allowance. For more information, refer to [Tax on dividends (GOV.UK)](https://www.gov.uk/tax-on-dividends).
 
@@ -190,7 +188,7 @@ The software can use the following endpoints to enable customers to:
 - [Delete Dividends Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-dividends-income-api/2.0/oas/page#tag/Dividends-Income/paths/~1individuals~1dividends-income~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 - [Delete a UK Dividends Income Annual Summary](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-dividends-income-api/2.0/oas/page#tag/UK-Dividends-Income/paths/~1individuals~1dividends-income~1uk~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Additional Dividend and Directorship Data
+## Additional Dividend and Directorship Data
 
 All users who have employment will need to confirm if they are a director of that company or not. 
 
@@ -206,7 +204,7 @@ The software can also use the following endpoints to enable customers to:
 - [Retrieve Additional Directorship and Dividend Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-dividends-income-api/2.0/oas/page#tag/Additional-Directorship-and-Dividend-Information/paths/~1individuals~1dividends-income~1directorship~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D/get)
 - [Delete Additional Directorship and Dividend Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-dividends-income-api/2.0/oas/page#tag/Additional-Directorship-and-Dividend-Information/paths/~1individuals~1dividends-income~1directorship~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D/delete)
 
-### Partnership income
+## Partnership income
 
 Partners in a partnership are taxed individually on their share of the partnership’s profits or losses. Customers can use software to submit details of income received from one or more partnerships. 
 
@@ -231,7 +229,7 @@ Providing a cease date for a partnership does not cease the partnership. It is a
 
 If no partnership income data has previously been submitted for the customer, a 404 error will be returned when you call the [List All Partner Income Submissions](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-partner-income-api/1.0/oas/page#/paths/~1individuals~1partner-income~1%7Bnino%7D~1%7BtaxYear%7D~1partnership/get) and [Retrieve Partner Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-partner-income-api/1.0/oas/page#/paths/~1individuals~1partner-income~1%7Bnino%7D~1%7BtaxYear%7D~1partnership~1%7BpartnershipUtr%7D/get) endpoints.
 
-### Foreign income
+## Foreign income
 
 Foreign income is any income earned outside England, Wales, Scotland and Northern Ireland. The Channel Islands and the Isle of Man are classed as foreign.
 
@@ -243,7 +241,7 @@ Customers can use their software to submit information about foreign earnings an
 - [Retrieve Foreign Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-foreign-income-api/2.0/oas/page#tag/Foreign-Income/paths/~1individuals~1foreign-income~1%7Bnino%7D~1%7BtaxYear%7D/get)
 - [Delete Foreign Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-foreign-income-api/2.0/oas/page#tag/Foreign-Income/paths/~1individuals~1foreign-income~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Insurance policies income
+## Insurance policies income
 
 Income from insurance policies is any chargeable gains from UK life insurance policies. This includes cash or other benefits received on a full or part surrender of a policy, a policy matured or brought to an end by the death of the life insured, the sale or assignment of a UK policy, or part of a policy. For more information about insurance policies income tax, refer to [Insurance Policyholder Taxation Manual (GOV.UK)](https://www.gov.uk/hmrc-internal-manuals/insurance-policyholder-taxation-manual).
 
@@ -255,7 +253,7 @@ The software can use the following endpoints to enable customers to:
 - [Retrieve Insurance Policies Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-insurance-policies-income-api/2.0/oas/page#/paths/~1individuals~1insurance-policies-income~1%7Bnino%7D~1%7BtaxYear%7D/get)
 - [Delete Insurance Policies Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-insurance-policies-income-api/2.0/oas/page#/paths/~1individuals~1insurance-policies-income~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Pensions income
+## Pensions income
 
 Customers in receipt of foreign pensions must continue to report this income to HMRC. For more information about these income types, refer to [Self Assessment: Foreign (SA106) (GOV.UK)](https://www.gov.uk/government/publications/self-assessment-foreign-sa106). Customers should also tell HMRC about their foreign pension. For more information, refer to [Self Assessment: additional information SA101 (GOV.UK)](https://www.gov.uk/government/publications/self-assessment-additional-information-sa101).
 
@@ -265,7 +263,7 @@ Customers can use their software to submit the information above after the end o
 * [Create and Amend Pensions Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-pensions-income-api/2.0/oas/page#tag/Pensions-Income/paths/~1individuals~1pensions-income~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Pensions Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-pensions-income-api/2.0/oas/page#tag/Pensions-Income/paths/~1individuals~1pensions-income~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Other income
+## Other income
 
 Customers should tell HMRC about their other taxable income. This includes miscellaneous income like casual earnings, commission or freelance income.
 
@@ -277,13 +275,13 @@ The software can use the following endpoints to enable customers to:
 * [Retrieve Other Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-other-income-api/2.0/oas/page#tag/Other-Income/paths/~1individuals~1other-income~1%7Bnino%7D~1%7BtaxYear%7D/get)
 * [Delete Other Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-other-income-api/2.0/oas/page#tag/Other-Income/paths/~1individuals~1other-income~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Other income user journey
+## Other income user journey
 
 <a href="figures/other-income-end-to-end.svg" target="blank"><img src="figures/other-income-end-to-end.svg" alt="other income API process diagram" style="width:720px;" /></a>
 
 <a href="figures/other-income-end-to-end.svg" target="blank">Open the Other income process diagram in a new tab</a>.
 
-#### Create or ammend other income
+### Create or ammend other income
 
 1. Customer Amends other income.
 2. Software provides nino and taxYear to HMRC.
@@ -291,7 +289,7 @@ The software can use the following endpoints to enable customers to:
 4. Software gets a HTTP 200 response.
 5. Customer receives confirmation that their other income has been amended or created.
 
-#### Retrieve other income
+### Retrieve other income
 
 1. Customer retrieves other income data.
 2. Software provides nino and taxYear to HMRC.
@@ -299,7 +297,7 @@ The software can use the following endpoints to enable customers to:
 4. Software displays other income data.
 5. Customer views other income.
 
-#### Delete other income
+### Delete other income
 
 1. Customer deletes other income data.
 2. Software provides nino and taxYear to HMRC.
@@ -307,7 +305,7 @@ The software can use the following endpoints to enable customers to:
 4. Software gets a HTTP 204 response.
 5. Customer receives confirmation that their other income has been deleted.
 
-### Savings income
+## Savings income
 
 Savings income can include interest for certain securities and income from foreign savings. For more information, refer to [How to complete your tax return for Self Assessment (GOV.UK)](https://www.gov.uk/government/publications/self-assessment-tax-return-sa100#supplementary-pages).
 
@@ -317,7 +315,7 @@ Customers can use their software to submit information about savings income at a
 * [Create and Amend Savings Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-savings-income-api/2.0/oas/page#tag/Savings-Income/paths/~1individuals~1savings-income~1other~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Savings Income](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-savings-income-api/2.0/oas/page#tag/Savings-Income/paths/~1individuals~1savings-income~1other~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Savings accounts
+## Savings accounts
 
 Customers must submit information to HMRC about any UK savings accounts they hold. For information about eligible account types, refer to [How to complete your tax return for Self Assessment (GOV.UK)](https://www.gov.uk/government/publications/self-assessment-tax-return-sa100#supplementary-pages).
 
@@ -329,7 +327,7 @@ Customers can use their software to submit information about each account and re
 - [List All UK Savings Accounts](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-savings-income-api/2.0/oas/page#tag/UK-Savings-Account/paths/~1individuals~1savings-income~1uk-accounts~1%7Bnino%7D/get)
 - [Retrieve UK Savings Account Annual Summary](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-savings-income-api/2.0/oas/page#tag/UK-Savings-Account/paths/~1individuals~1savings-income~1uk-accounts~1%7Bnino%7D~1%7BtaxYear%7D~1%7BsavingsAccountId%7D/get)
 
-### Disclosures
+## Disclosures
 
 Customers should tell HMRC if they think they have not paid the correct amount of tax. In serious cases of undisclosed tax or income, HMRC may consider starting a criminal investigation.
 
@@ -341,9 +339,9 @@ Customers can use their software to submit disclosures about tax avoidance at an
 * [Retrieve Disclosures](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-disclosures-api/2.0/oas/page#tag/Disclosures/paths/~1individuals~1disclosures~1%7Bnino%7D~1%7BtaxYear%7D/get)
 * [Delete Disclosures](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-disclosures-api/2.0/oas/page#tag/Disclosures/paths/~1individuals~1disclosures~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### Individual charges
+## Individual charges
 
-#### Pension charges
+### Pension charges
 
 Customers can use their software to submit different types of pension charges at any time during the tax year. This includes UK and foreign pension contributions, tax on unauthorised payments, transfer of foreign pension to another pension scheme and tax paid for exceeding their lifetime allowance. For more information, refer to [Pension savings - tax charges (GOV.UK)](https://www.gov.uk/government/publications/pensions-tax-charges-on-any-excess-over-the-lifetime-allowance-annual-allowance-special-annual-allowance-and-on-unauthorised-payments-hs345-self).
 
@@ -353,7 +351,7 @@ The software can use the following endpoints to enable customers to:
 * [Create and Amend Pension Charges](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-charges-api/3.0/oas/page#/paths/~1individuals~1charges~1pensions~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Pension Charges](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-charges-api/3.0/oas/page#/paths/~1individuals~1charges~1pensions~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-#### High Income Child Benefit Charge (HICBC)
+### High Income Child Benefit Charge (HICBC)
 
 Customers in receipt of child benefit may have to pay the high income child benefit charge. For more information see [High Income Child Benefit Charge: Overview - GOV.UK](https://www.gov.uk/child-benefit-tax-charge).
 
@@ -367,7 +365,7 @@ The software can use the following endpoints to enable customers to:
 
 In addition to this, the Retrieve a Self Assessment Tax Calculation endpoint contains the relevant data so that a customer's HICBC can be factored into their tax liability calculation.
 
-### Individual reliefs
+## Individual reliefs
 
 ‘Tax relief’ means that you either:
 
@@ -376,7 +374,7 @@ In addition to this, the Retrieve a Self Assessment Tax Calculation endpoint con
 
 For more information about individual tax reliefs, refer to [Tax reliefs (GOV.UK)](https://www.gov.uk/government/publications/self-assessment-tax-return-sa100/how-to-fill-in-your-tax-return-2021#tax-reliefs). The following sections cover the different types of tax reliefs and the endpoints needed to submit in the  software. Customers can submit the following tax reliefs at any time during the tax year.
 
-#### Pensions relief
+### Pensions relief
 
 Customers can use their software to submit different types of pension relief. This includes regular pension contributions, one-off pension contributions, retirement annuity payments, payments to employer’s scheme, and foreign pensions contributions.
 
@@ -386,7 +384,7 @@ The software can use the following endpoints to enable customers to:
 * [Create and Amend Pensions Reliefs](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Pensions-Reliefs/paths/~1individuals~1reliefs~1pensions~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Pensions Reliefs](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Pensions-Reliefs/paths/~1individuals~1reliefs~1pensions~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-#### Relief investments
+### Relief investments
 
 Customers can use their software to submit different types of relief investments. This includes venture capital subscriptions, Enterprise Investment Scheme (EIS), community investments, seed enterprise investments, and social enterprise investments.
 
@@ -396,7 +394,7 @@ The software can use the following endpoints to enable customers to:
 * [Create and Amend Relief Investments](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Relief-Investments/paths/~1individuals~1reliefs~1investment~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Relief Investments](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Relief-Investments/paths/~1individuals~1reliefs~1investment~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-#### Other reliefs
+### Other reliefs
 
 Customers can use their software to submit other types of tax relief. This includes non-deductible loan interests, payroll giving, redemption of shares and securities, maintenance payments, post-cessation trade relief, annual payments made, and qualifying loan interest payments.
 
@@ -406,7 +404,7 @@ The software can use the following endpoints to enable customers to:
 * [Create and Amend Other Reliefs](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Other-Reliefs/paths/~1individuals~1reliefs~1other~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Other Reliefs](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Other-Reliefs/paths/~1individuals~1reliefs~1other~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-#### Foreign reliefs
+### Foreign reliefs
 
 Customers can use their software to submit different types of foreign relief. This includes foreign tax credit, foreign income tax credit, and foreign tax not claimed.
 
@@ -416,7 +414,7 @@ The software can use the following endpoints to enable customers to:
 * [Create and Amend Foreign Reliefs](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Foreign-Reliefs/paths/~1individuals~1reliefs~1foreign~1%7Bnino%7D~1%7BtaxYear%7D/put)
 * [Delete Foreign Reliefs](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Foreign-Reliefs/paths/~1individuals~1reliefs~1foreign~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-#### Charitable giving
+### Charitable giving
 
 Customers can use their software to submit information about gifts and gift aid payments to non-UK charities. The software can use the following endpoints to enable customers to:
 
@@ -424,7 +422,7 @@ Customers can use their software to submit information about gifts and gift aid 
 - [Create and Amend Charitable Giving Tax Relief](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Charitable-Givings/paths/~1individuals~1reliefs~1charitable-giving~1{nino}~1{taxYear}/put)
 - [Delete Charitable Giving Tax Relief](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-reliefs-api/3.0/oas/page#tag/Charitable-Givings/paths/~1individuals~1reliefs~1charitable-giving~1{nino}~1{taxYear}/delete)
 
-### Other deductions
+## Other deductions
 
 This currently applies only to people working at sea outside of the UK. For more information, refer to [Seafarers' Earnings Deduction: tax relief if you work on a ship (GOV.UK)](https://www.gov.uk/guidance/seafarers-earnings-deduction-tax-relief-if-you-work-on-a-ship).
 
@@ -434,7 +432,7 @@ Customers can use their software to submit information about working at sea at a
 - [Create and Amend Deductions](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/other-deductions-api/2.0/oas/page#/paths/~1individuals~1deductions~1other~1%7Bnino%7D~1%7BtaxYear%7D/put)
 - [Delete Deductions](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/other-deductions-api/2.0/oas/page#/paths/~1individuals~1deductions~1other~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-### State benefits
+## State benefits
 
 State benefits are sums of money paid by the government to people in certain circumstances to help meet their day-to-day living needs. They exist to make sure no one falls below a minimum standard of living. State benefits are sometimes called allowances, pensions, tax credits or entitlements. For more information, refer to [Tax-free and taxable state benefits (GOV.UK)](https://www.gov.uk/income-tax/taxfree-and-taxable-state-benefits).
 
@@ -449,7 +447,7 @@ Customers can use their software to submit information about incapacity benefits
 - [Ignore State Benefit](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-state-benefits-api/2.0/oas/page#/paths/~1individuals~1state-benefits~1%7Bnino%7D~1%7BtaxYear%7D~1%7BbenefitId%7D~1ignore/post)
 - [Unignore State Benefit](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-state-benefits-api/2.0/oas/page#/paths/~1individuals~1state-benefits~1%7Bnino%7D~1%7BtaxYear%7D~1%7BbenefitId%7D~1unignore/post)
 
-### Winter Fuel Payments
+## Winter Fuel Payments
 
 Customers of State Pension age may be in receipt of a Winter Fuel Payment (WFP). For more information refer to the [Winter Fuel Payment: Overview](https://www.gov.uk/winter-fuel-payment)  on GOV.UK.
 
@@ -465,7 +463,7 @@ The software can use the following endpoints to enable customers to:
 
 In addition to this, the [Retrieve a Self Assessment Tax Calculation](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/8.0/oas/page#tag/Tax-Calculations/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D~1%7BcalculationId%7D/get) endpoint contains the relevant information so that a customer's Winter Fuel Payment charge can be factored into their tax liability calculation.
 
-### Capital Gains Tax
+## Capital Gains Tax
 
 Capital Gains Tax is a tax on the profit when someone sells or disposes of an asset that has increased in value. Customers may need to report on the following types of asset:
 
@@ -488,14 +486,14 @@ A Making Tax Digital for Income Tax customer can do the following:
 * create or amend Capital Gains Tax Residential Property Disposals for PPD, non-PPD and other capital gains and disposals
 * delete Capital Gains Tax Residential Property Disposals for PPD, non-PPD and other capital gains and disposals
 
-#### Viewing Capital Gains Tax
+### Viewing Capital Gains Tax
 
 At any time, a customer can view the capital gains tax information they have already submitted to HMRC. In software, this information is retrieved using the following endpoints:
 
 * [Retrieve All CGT Residential Property Disposals and Overrides (Includes PPD and Non-PPD)](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-capital-gains-income-api/3.0/oas/page#tag/Capital-Gains-on-Residential-Property-Disposals/paths/~1individuals~1disposals-income~1residential-property~1%7Bnino%7D~1%7BtaxYear%7D/get)
 * [Retrieve Other Capital Gains and Disposals](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-capital-gains-income-api/3.0/oas/page#tag/Other-Capital-Gains-and-Disposals/paths/~1individuals~1disposals-income~1other-gains~1%7Bnino%7D~1%7BtaxYear%7D/get)
 
-#### Creating or amending Capital Gains Tax
+### Creating or amending Capital Gains Tax
 
 Customers can create or amend the different types of Capital Gains Tax information after the end of the tax year. This change must be done before they submit an annual tax return. If a customer wants to amend a Capital Gains Tax submission, this will not amend or overwrite what they have previously submitted. If a customer wants to make changes to a previously submitted submission before the end of the tax year, this must be done via the original submission.
 
@@ -507,7 +505,7 @@ In software, this information is updated using the following endpoints:
 
 We perform calculations for fungible assets such as listed and unlisted shares and crypto assets by examining the pooled cost of similar assets, rather than on an asset-by-asset basis.
 
-#### Deleting Capital Gains Tax
+### Deleting Capital Gains Tax
 
 Customers can delete different types of Capital Gains Tax only after the end of the tax year and only after they have created Capital Gains Tax using software. However, this change must be done before they submit an annual tax return. In software, this deletion is made using the following endpoints:
 
@@ -515,7 +513,7 @@ Customers can delete different types of Capital Gains Tax only after the end of 
 * [Delete CGT Residential Property Disposals](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-capital-gains-income-api/3.0/oas/page#tag/Capital-Gains-on-Residential-Property-Disposals/paths/~1individuals~1disposals-income~1residential-property~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 * [Delete Other Capital Gains and Disposals](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-capital-gains-income-api/3.0/oas/page#tag/Other-Capital-Gains-and-Disposals/paths/~1individuals~1disposals-income~1other-gains~1%7Bnino%7D~1%7BtaxYear%7D/delete)
 
-#### Business Asset Disposal Relief (BADR)
+### Business Asset Disposal Relief (BADR)
 
 BADR can reduce the Capital Gains Tax rate when the customer sells qualifying business assets or shares. For more information, refer to the [help sheet (GOV.UK)](https://www.gov.uk/government/publications/entrepreneurs-relief-hs275-self-assessment-helpsheet/hs275-business-asset-disposal-relief-2023).
 
@@ -529,7 +527,7 @@ There is a [cumulative lifetime limit](https://www.gov.uk/business-asset-disposa
 
 A claim for BADR must be made on or before the first anniversary of the 31 January following the tax year in which the disposal is made.
 
-#### Investor Relief (INV)
+### Investor Relief (INV)
 
 INV offers a reduced Capital Gains Tax rate on the disposal of shares in a trading company that is not listed on a stock exchange.
 
@@ -541,21 +539,42 @@ There is a [cumulative lifetime limit](https://www.gov.uk/government/publication
 
 > Note: BADR and INV cannot be applied to the same disposal.
 
-### Marriage Allowance
+## Additional Information
+
+From tax year 2026 \- 2027 onwards, software enables customers to provide any relevant additional information to their tax return using a free text field. 
+
+Software can use the Supplementary Information API to submit general information that does not relate to Disclosures or Capital Gains any time within the tax year, or within the tax return amendment window. If software submits information using this API, the Supplementary Information data item is mandatory.
+
+Software can use the following endpoints to enable customers to:
+
+- [Create and Amend Supplementary Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/supplementary-information-api/1.0/oas/page#tag/Supplementary-Information/paths/~1individuals~1supplementary-information~1%7Bnino%7D~1%7BtaxYear%7D/put)  
+- [Retrieve Supplementary Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/supplementary-information-api/1.0/oas/page#tag/Supplementary-Information/paths/~1individuals~1supplementary-information~1%7Bnino%7D~1%7BtaxYear%7D/get)  
+- [Delete Supplementary Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/supplementary-information-api/1.0/oas/page#tag/Supplementary-Information/paths/~1individuals~1supplementary-information~1%7Bnino%7D~1%7BtaxYear%7D/delete)
+
+The Supplementary Information data item is also available in the following APIs:
+
+| API | Endpoints | Notes |
+| :---- | :---- | :---- |
+|  **Individual Disclosures API** | [Create and Amend Disclosures](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-disclosures-api/2.0/oas/page#tag/Disclosures/paths/~1individuals~1disclosures~1%7Bnino%7D~1%7BtaxYear%7D/put) | Supplementary information can be submitted anytime in year for a given tax year and National Insurance Number. Supplementary information can be amended within the year and tax return amendment window, but cannot be amended outside the  window. |
+|  | [Retrieve Disclosures](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-disclosures-api/2.0/oas/page#tag/Disclosures/paths/~1individuals~1disclosures~1%7Bnino%7D~1%7BtaxYear%7D/get) | Returns the information that will allow software to display the submitted supplementary information for a given tax year. Submitted supplementary information will not be returned with tax calculations. It will however be submitted and will form part of the tax return. |
+| **Other Capital Gains and Disposals API** | [Create and Amend Other Capital Gains and Disposals](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-capital-gains-income-api/3.0/oas/page#tag/Other-Capital-Gains-and-Disposals/paths/~1individuals~1disposals-income~1other-gains~1%7Bnino%7D~1%7BtaxYear%7D/put) | Supplementary information can be submitted anytime in year for a given tax year and National Insurance Number. If any Capital Gains Claim or Election is made, this data item becomes mandatory Supplementary information can be amended within the year and tax return amendment window, but cannot be amended outside the window. |
+|  | [Retrieve Other Capital Gains and Disposals](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-capital-gains-income-api/3.0/oas/page#tag/Other-Capital-Gains-and-Disposals/paths/~1individuals~1disposals-income~1other-gains~1%7Bnino%7D~1%7BtaxYear%7D/get) | Returns the information that will allow software to display the submitted supplementary information for a given tax year. Submitted supplementary information will not be returned with tax calculations. It will however be submitted and will form part of the tax return. |
+
+## Marriage Allowance
 
 Marriage Allowance allows the customer to transfer some of their Personal Allowance to their husband, wife or civil partner. This will reduce the customer's tax in the next tax year (6 April to 5 April). For more information about marriage allowance, refer to [Marriage Allowance: How it works - GOV.UK](https://www.gov.uk/marriage-allowance).
 
 Customers can create a Marriage Allowance claim using their name, date of birth and National Insurance number at any time during the tax year. To do this action, the software must call the [Create Marriage Allowance](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-disclosures-api/2.0/oas/page#tag/Marriage-Allowance/paths/~1individuals~1disclosures~1marriage-allowance~1{nino}/post) endpoint in the [Individuals Disclosures API](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-disclosures-api/). After the claim has been accepted by HMRC, the customer can view their Marriage Allowance in their tax calculations. Customers do not need to make a claim every year. Once a claim is made it automatically rolls forward, just as it would if submitted via Gov.UK.
 
-### Student Loan Benefit in Kind
+## Student Loan Benefit in Kind
 
 In some instances employers have combined an employee's P60 figures with their Benefits in Kind. For tax purposes the benefits in kind should be reported separately when it is subject to class 1 National Insurance contributions. You can find out more about payrolled benefits in kind at [Tell HMRC about a student or postgraduate loan in your tax return](https://www.gov.uk/guidance/tell-hmrc-about-a-student-loan-in-your-tax-return#if-you-have-payrolled-benefits-in-kind) on GOV.UK.
 
-Software needs to call the [Create or Amend Student Loan Benefits in Kind endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Student-Loan-Benefits-in-Kind/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D~1benefit-in-kind~1student-loans/put) for a user to submit this information which can only be done at the end of the tax year. This will then be included within the Tax calculation, users will be able view the effect through the [Retrieve a Self Assessment Tax Calculation endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/8.0/oas/page#tag/Tax-Calculations/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D~1%7BcalculationId%7D/get).
+Software needs to call the [Create or Amend Student Loan Benefits in Kind endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Student-Loan-Benefits-in-Kind/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D~1benefit-in-kind~1student-loans/put) for a user to submit this information which can only be done at the end of the tax year. This will then be included within the Tax calculation, users will be able view the effect through the [Retrieve a Self Assessment Tax Calculation endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/8.0/oas/page#tag/Tax-Calculations/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D~1%7BcalculationId%7D/get).
 
 The submitted figures can be retrieved using the [Retrieve Student Loan Benefits in Kind endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Student-Loan-Benefits-in-Kind/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D~1benefit-in-kind~1student-loans/get) or deleted if found to be submitted in error through the [Delete Student Loan Benefits in Kind endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-employments-income-api/2.0/oas/page#tag/Student-Loan-Benefits-in-Kind/paths/~1individuals~1employments-income~1%7Bnino%7D~1%7BtaxYear%7D~1%7BemploymentId%7D~1benefit-in-kind~1student-loans/delete).
 
-### Tax Refunded or Set Off
+## Tax Refunded or Set Off
 
 Customers who have had tax already refunded or set off during the year may need to declare this as part of their tax return, so that it can be included within their final tax liability calculation.
 
@@ -596,23 +615,23 @@ This information is important to support customers in submitting the correct inf
 
 For each Self Employment business, software must first ask the customer if they have had a period of account that ended in the relevant tax year. The response must then be submitted via the `periodsOfAccount` boolean within the [Create or Update Periods of Account](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/business-details-api/2.0/oas/page#tag/Periods-of-Account/paths/~1individuals~1business~1details~1%7Bnino%7D~1%7BbusinessId%7D~1%7BtaxYear%7D~1periods-of-account/put) endpoint - responding `true` indicates that the customer does have a period of account that ended in the relevant tax year, `false` indicates that they did not. Only in the instance of the response being `true` must the software then collect the start and end dates of the relevant periods of account.
 
-### Retrieve Periods of Account
+## Retrieve Periods of Account
 
 Once the software has successfully submitted the period of account information through to HMRC, the [Retrieve Periods of Account](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/business-details-api/2.0/oas/page#tag/Periods-of-Account/paths/~1individuals~1business~1details~1%7Bnino%7D~1%7BbusinessId%7D~1%7BtaxYear%7D~1periods-of-account/get) endpoint under the [Business Details API](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/business-details-api/) allows the customer to view their submitted period of account for each business.
 
-#### Periods of Account that ended within tax year
+### Periods of Account that ended within tax year
 
 <a href="figures/BasisPeriodReform1.svg" target="blank"><img src="figures/BasisPeriodReform1.svg" alt="Periods of account within tax year process diagram" style="width:720px;" /></a>
 
 <a href="figures/BasisPeriodReform1.svg" target="blank">Open the Periods of account within tax year process diagram in a new tab</a>.
 
-#### Periods of account that did not end within the Tax Year
+### Periods of account that did not end within the Tax Year
 
 <a href="figures/BasisPeriodReform2.svg" target="blank"><img src="figures/BasisPeriodReform2.svg" alt="Periods of account that did not end within tax year process diagram" style="width:720px;" /></a>
 
 <a href="figures/BasisPeriodReform2.svg" target="blank">Open the Periods of account that did not end within tax year process diagram in a new tab</a>.
 
-### Late Accounting Date Rule
+## Late Accounting Date Rule
 
 The Late Accounting Date Rule (LADR) treatment applies when a sole trader's period of account ends between 31st March and 4th April. These special rules are designed to avoid the need to apportion profits between two tax years. The rules apply to these accounting dates automatically; however customers can elect to disapply only through their software.
 
@@ -645,7 +664,7 @@ Customers eligible to claim the Electric Charge Point Allowance for the 25/26 an
 - For the Property Business API, use the [Create and Amend Self-Employment Annual Submission](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/self-employment-business-api/5.0/oas/page#tag/Self-Employment-Annual-Submission/paths/~1individuals~1business~1self-employment~1{nino}~1{businessId}~1annual~1{taxYear}/put) endpoint and enhancedCapitalAllowance data item.
 - For the Self Employment Business API, use the [Create and Amend a UK Property Business Annual Submission](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/property-business-api/6.0/oas/page#tag/UK-Property-Business-Annual-Submission/paths/~1individuals~1business~1property~1uk~1{nino}~1{businessId}~1annual~1{taxYear}/put) endpoint and otherCapitalAllowance data item.
 
-### View allowance and adjustments
+## View allowance and adjustments
 
 Submitted updates can be viewed any time throughout the year. The following endpoints enable customers to view their submitted annual allowances or adjustments:
 
@@ -655,7 +674,7 @@ Submitted updates can be viewed any time throughout the year. The following endp
 - [Retrieve a Historic FHL UK Property Business Annual Submission](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/property-business-api/6.0/oas/page#tag/Historic-FHL-UK-Property-Business-Annual-Submission/paths/~1individuals~1business~1property~1uk~1annual~1furnished-holiday-lettings~1{nino}~1{taxYear}/get)
 - [Retrieve a Historic Non-FHL UK Property Business Annual Submission](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/property-business-api/6.0/oas/page#tag/Historic-non-FHL-UK-Property-Business-Annual-Submission/paths/~1individuals~1business~1property~1uk~1annual~1non-furnished-holiday-lettings~1{nino}~1{taxYear}/get)
 
-### Amend allowance and adjustments
+## Amend allowance and adjustments
 
 The software should use the same endpoints and process for submitting annual information as [Submit allowance and adjustments](/guides/income-tax-mtd-end-to-end-service-guide/documentation/make-updates-at-tax-year-end.html#submit-allowance-and-adjustments).
 
@@ -703,7 +722,7 @@ Software can display a list of BSAS submissions for a given tax year using the [
 - Invalid - when the BSAS has been invalidated because a subsequent annual or cumulative update has been submitted.
 - Superceded - when the BSAS has been superseded by a subsequent valid submission
 
-### Non-aligned taxpayers
+## Non-aligned taxpayers
 
 Non-aligned taxpayers are customers with periods of account, or accounting periods, that do not end on either 31st March or 1-5th April of the tax year.
 
@@ -733,7 +752,7 @@ Trade losses can be used by customers in the following 3 ways:
 
 For information on the limits and restrictions related to each of these options, refer to the relevant help sheets on [GOV.UK](https://www.gov.uk/government/publications/limit-on-income-tax-reliefs-hs204-self-assessment-helpsheet/hs204-limit-on-income-tax-reliefs-2025). 
 
-### Identifying losses
+## Identifying losses
 
 At tax year end, software can use the following APIs and endpoints to retrieve losses and present them to customers who can then choose how they should be dealt with, and in which priority.
 
@@ -754,7 +773,7 @@ Losses are indicated to customers by one of the following fields:
 - Net Loss  
 - Adjusted Loss - this only applies to losses from foreign property where foreign tax has been paid on property income
 
-### Loss set-off against income (carry back and sideways)
+## Loss set-off against income (carry back and sideways)
 
 Customers may use the loss against income from the current tax year, the previous year, or both years, in any priority. Losses can only be used once. Customers can not claim more loss than has been stated as total adjusted loss. 
 
@@ -762,13 +781,13 @@ When carry back and carry sideways claims are being made, software must provide 
 
 In software claims are made using the [Create or Amend Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/put).
 
-### Loss used against income in first 4 years of trade (carry back)
+## Loss used against income in first 4 years of trade (carry back)
 
 Customers can make this claim for losses made in the first 4 years of trading. They must start by the earliest years income. If the loss is more than the income of that year, they must use the remaining loss against the next year, and so on.
 
 In software claims are made using the [Create or Amend Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/put).
 
-### Losses used against profit in year of cessation (carry back)
+## Losses used against profit in year of cessation (carry back)
 
 Customers can claim relief for losses in the final 12 months of the business against profits in that business in the current tax year, and the 3 previous years. They must start with the latest year and inform HMRC that their claim is for terminal loss relief. In software claims are made using the [Create or Amend Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/put).
 
@@ -776,18 +795,79 @@ In software the total amount of loss claim credit adjustment is entered using th
 
 > **Note:** It is essential that customers submit carry back losses using the [Create or Amend Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/put) when tax liability adjustments are submitted using the [Create or Amend Tax Liability Adjustments endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-tax-liability-adjustments-api/1.0/oas/page#/paths/~1individuals~1tax-liability~1adjustments~1%7Bnino%7D~1%7BtaxYear%7D/put).
 
-### Relief against profit of the same trade (carry forward)
+## Relief against profit of the same trade (carry forward)
 
 Customers can carry forward their loss, or the unused part of the loss, and any unused losses from earlier years to use against profits of the trade in later years. They can not carry forward more loss than has already been reported as total adjusted loss (or total adjusted loss minus loss carried sideways or carried back, if customer has carried sideways or carried back).  
 In software claims are made using the [Create or Amend Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/put).
 
-### Brought forward losses
+## Brought forward losses
 
 Customers can bring forward unused losses from earlier years to reduce profits in the current year. In software claims are made using the [Create or Amend Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/put).
 
 The submitted figures can be retrieved using the [Retrieve Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/get) or, if found to be submitted in error, can be deleted using the [Delete Losses and Claims endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0/oas/page#/paths/~1individuals~1losses~1%7Bnino%7D~1businesses~1%7BbusinessId%7D~1loss-claims~1%7BtaxYear%7D/delete).
 
 If the customer changes their expenses after their loss submission, their loss amount may change. Software must resubmit the updated loss amounts.
+
+## Provisional figures
+
+From tax year 2026-2027 onwards, software enables customers and agents to declare provisional figures when actual figures are not available at the time of submitting their tax return. When provisional figures are submitted, customers can also provide an expected date for obtaining the actual figures, clearly identify which figures are provisional and explain the reasons for using provisional figures.
+
+If a customer does not need to submit provisional figures then software does not need to provide any provisional figure information.
+
+Software can use the following endpoints in the Individual Calculations API to allow customers to:
+
+* [Create or Amend Provisional Figures Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/9.0/oas/page#tag/Provisional-Figures-Information/paths/~1individuals~1calculations~1%7Bnino%7D~1provisional-figures~1%7BtaxYear%7D/put)   
+* [Retrieve Provisional Figures Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/9.0/oas/page#tag/Provisional-Figures-Information/paths/~1individuals~1calculations~1%7Bnino%7D~1provisional-figures~1%7BtaxYear%7D/get) 
+* [Delete Provisional Figures Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/9.0/oas/page#tag/Provisional-Figures-Information/paths/~1individuals~1calculations~1%7Bnino%7D~1provisional-figures~1%7BtaxYear%7D/delete)
+
+When calling the Retrieve Provisional Figures Information endpoint, if no provisional figures information is available because it has not been submitted or has been deleted, a 404 response is returned.
+
+Expected dates are not restricted to the tax return amendment window. HMRC will accept any future date provided by the customer or agent. Where the expected date needs to be changed after the tax return amendment window has closed, the customer or agent must write to HMRC to make that change.
+
+HMRC will process and store the submitted information and return an information message, indicating that provisional figures have been submitted, within the calculation response. 
+
+### Submitting Provisional Figures user journey
+
+This functionality can not be used until the tax year has ended. When a user indicates that they are submitting provisional figures, none of the other associated data items are mandatory. 
+
+<a href="figures/create-prov-figures-journey.svg" target="blank"><img src="figures/create-prov-figures-journey.svg" alt="Submitting provisional figures user journey diagram" style="width:720px;" /></a>
+
+1. User has provisional figures for a given tax year.  
+2. Software calls the Create Or Amend Provisional Figures Information endpoint  
+3. HMRC validates that the request is not made in-year for the given tax year.  
+4. HMRC checks if the provisional figures indicator is set to true.
+	4.1. Software receives error: The provisional figures indicator must be set to true.  
+	4.2. User sees error in software.
+5. HMRC checks if the expected date is in the future.
+	5.1. Software receives error: The expected date must be in the future.  
+	5.2. User sees error in software.
+6. HMRC accepts the submission.   
+7. Software receives a HTTP 204 response.  
+8. User views confirmation that the provisional figures indicator has been set to true.
+
+<a href="figures/create-prov-figures-journey.svg" target="blank">Open the submitting provisional figures user journey diagram in a new tab</a>.
+
+### Amending submitted provisional figures user journey
+
+If a customer has previously submitted a tax return which includes provisional figures, the provisional figures indicator is set to true. When they submit an amended tax return using actual figures, software should use the Delete Provisional Figures endpoint to delete the provisional figures indicator.
+
+<a href="figures/amend-prov-figures-journey.svg" target="blank"><img src="figures/amend-prov-figures-journey.svg" alt="Amending submitted provisional figures user journey diagram" style="width:720px;" /></a>
+
+1. User has actual figures and needs to submit an amended tax return.  
+2. Software calls the Retrieve Provisional Figures Information endpoint.  
+3. HMRC confirms if provisional figures indicator is set to true.  
+4. Software receives the submitted data.  
+5. User views submitted data.  
+6. User confirms they now have actual figures.  
+7. Software calls the Delete Provisional Figures Information endpoint.  
+8. HMRC checks if the request is outside the amendment window for the given tax year.
+	8.1. Software receives error: The submission was made outside the amendment window.
+	8.2. User sees error in software.
+9. HMRC deletes the provisional figures record.
+10. Software receives HTTP 204 response – successful deletion.
+11. User updates their figures and submits the Amendment.
+
+<a href="figures/amend-prov-figures-journey.svg" target="blank">Open the amending submitted provisional figures user journey diagram in a new tab</a>.
 
 ## Tax return
 
@@ -807,7 +887,7 @@ Before starting the tax return journey, the software package must ensure that fo
 
 If your software will not allow customers to report their entire income and reliefs, customers should be informed to report them using [HMRC online services](/guides/income-tax-mtd-end-to-end-service-guide/documentation/tasks-outside-mtd-software.html#hmrc-online-services).
 
-### Submitting an annual tax returnn
+## Submitting an annual tax returnn
 
 The software will have to let HMRC know that the customer is ready to submit a tax return. To do this, you must call the [Trigger a Self Assessment Tax Calculation](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/8.0/oas/page#tag/Tax-Calculations/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D/post) endpoint under the [Individual Calculations (MTD) API](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api) with the Final Declaration parameter set to 'true'. This has the following consequences:
 
@@ -825,7 +905,7 @@ If a customer does not agree with the calculation based on rules HMRC has used, 
 
 If a customer thinks the calculation is correct, they can use the [Submit a Self Assessment Final Declaration](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/8.0/oas/page#tag/Final-Declaration/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D~1%7BcalculationId%7D~1final-declaration/post) endpoint to submit their annual tax return. After submitting the tax return, it may take up to an hour for the obligation to be marked as fulfilled in HMRC's system.
 
-#### Agreeing to the declaration
+### Agreeing to the declaration
 
 After a customer is confident that they have submitted all the required income tax information through software and [HMRC online services](/guides/income-tax-mtd-end-to-end-service-guide/documentation/tasks-outside-mtd-software.html#hmrc-online-services), they will have to agree to a declaration and send it to HMRC. When using the software, this is done by using the [Submit a Self Assessment Final Declaration](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/8.0/oas/page#tag/Final-Declaration/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D~1%7BcalculationId%7D~1final-declaration/post) endpoint.
 
@@ -843,7 +923,7 @@ After a customer is confident that they have submitted all the required income t
 
 The software must send the calculation ID that matches the specific calculation that the customer is agreeing to in the declaration.
 
-### Tax return user journey
+## Tax return user journey
 
 <a href="figures/MakingUpdatesAtEndOfTYNew.svg" target="blank"><img src="figures/MakingUpdatesAtEndOfTYNew.svg" alt="Tax return process API diagram" style="width:720px;" /></a>
 
@@ -921,6 +1001,31 @@ The software can use the following endpoints to enable customers to:
 - [Retrieve Coding Out Status](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/self-assessment-accounts-api/4.0/oas/page#tag/Coding-Out-Status/paths/~1accounts~1self-assessment~1{nino}~1{taxYear}~1collection~1tax-code~1coding-out~1status/get)
 - [Opt in to Coding Out](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/self-assessment-accounts-api/4.0/oas/page#tag/Coding-Out-Status/paths/~1accounts~1self-assessment~1{nino}~1{taxYear}~1collection~1tax-code~1coding-out~1opt-in/post)
 
+## Producing Mortgage Evidence
+
+In order to provide evidence of their income to support mortgage applications, customers may need to provide lenders with a Self Assessment Tax Liability Summary ([SA302](https://www.gov.uk/understand-self-assessment-bill/tax-calculation-sa302)). From tax year 2026-27 onwards, software can produce this summary via the Individual Calculations API.
+
+Software will first use the [List Self Assessment Tax Calculations](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/9.0/oas/page#tag/Tax-Calculations/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D/get) endpoint to get the relevant tax return’s calculation ID, and should then use the [Retrieve a Self Assessment Tax Liability Summary](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/9.0/oas/page#tag/Tax-Calculations/paths/~1individuals~1calculations~1%7Bnino%7D~1self-assessment~1%7BtaxYear%7D~1%7BcalculationId%7D~1tax-liability-summary/get) endpoint to get the required information. Software can then present the information to the customer, and enable them to export or print it.
+
+The response provided by HMRC will contain the following information for the requested tax year:
+
+- Tax year details  
+- Unique Taxpayer Reference (UTR)  
+- Income breakdown  
+- Allowances, deductions and tax reliefs  
+- Income Tax, National Insurance contributions, Capital Gains Tax and other tax charges  
+- Student loan repayments and tax already deducted at source  
+- Total tax liability
+
+The following types of calculation can be used to generate a Self Assessment Tax Liability Summary:
+
+- Intent to Finalise  
+- Declared Finalisation  
+- Intent to Amend  
+- Confirmed Amendment
+
+> Note: Only Declared Finalisation and Confirmed Amendment tax calculations can be used to provide mortgage evidence to lenders.
+
 ## Errors and corrections
 
 Once a tax return has been submitted, if the information provided does not match what HMRC holds, data may be auto-corrected or manually corrected by HMRC.
@@ -933,15 +1038,15 @@ Customers, or their agents, can [dispute any correction (GOV.UK)](https://www.go
 
 > Note: Following any post-finalisation corrections or amendments, software needs to ensure that the underlying records it holds accurately reflect the user’s current position. Software must call all relevant Retrieve endpoints for the records it holds.  
 
-## Penalties and appeals
+# Penalties and appeals
 
-### Penalties for late payment and late submission
+## Penalties for late payment and late submission
 
 The way that HMRC penalises late payments and late submissions is changing. For customers using Making Tax Digital for Income Tax, new penalties will replace the current late submission and late payment penalties that apply to personal tax returns. 
 
 You can find information about the rules and thresholds that relate to late submission and payment penalties on [GOV.UK](https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax).
 
-#### Retrieving penalty details
+### Retrieving penalty details
 
 To retrieve a customer’s penalty details, software should use the [Retrieve ITSA Penalties](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/self-assessment-accounts-api/4.0/oas/page#tag/ITSA-Penalties/paths/~1accounts~1self-assessment~1%7Bnino%7D~1penalties/get) endpoint in the Self Assessment Accounts API, 24 months worth of penalty information will be returned. 
 
@@ -949,7 +1054,7 @@ To retrieve a customer’s penalty details, software should use the [Retrieve IT
 
 <a href="figures/retrieve-penalties.svg" target="blank">Open the Retrieve a Penalty diagram in a new tab</a>. 
 
-### Other penalties
+## Other penalties
 
 Other penalties that apply to Income Tax Self Assessment customers are unchanged by ‘Penalty Reform for ITSA’ and will continue to be charged where appropriate. These include:
 
@@ -957,17 +1062,17 @@ Other penalties that apply to Income Tax Self Assessment customers are unchanged
 - [Compliance checks: penalties for not telling HMRC about an under-assessment – Factsheet CC/FS7b](https://www.gov.uk/government/publications/compliance-checks-penalties-for-not-telling-hmrc-about-an-under-assessment-ccfs7b)
 - [Compliance checks: penalties for failure to notify — Factsheet CC/FS11](https://www.gov.uk/government/publications/compliance-checks-penalties-for-failure-to-notify-ccfs11)
 
-### Paying penalties and interest
+## Paying penalties and interest
 
 Penalties must be paid within 30 days of the date on the penalty notice. Late payment interest will be charged on penalties that are not paid on time.
 
-### Appeals
+## Appeals
 
 The existing process for appeals, as described in [Appeal a Self Assessment penalty for late filing or late payment (GOV.UK)](https://www.gov.uk/guidance/check-when-to-appeal-a-self-assessment-penalty-for-late-filing-or-late-payment), will remain in place, but a provision will be made to allow a customer to appeal new late submission and late payment penalties through their digital tax account.
 
 Where a customer submits an appeal against a charge, HMRC may apply a standover to postpone payment of all or part of the disputed amount while the appeal is being considered.
 
-#### Retrieving appeal and standover information
+### Retrieving appeal and standover information
 
 Software can retrieve details of appeals and standovers by calling the [Retrieve Self Assessment Balance and Transactions endpoint](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/self-assessment-accounts-api/4.0/oas/page#tag/Payments-and-Liabilities/paths/~1accounts~1self-assessment~1%7Bnino%7D~1balance-and-transactions/get) in the Self Assessment Accounts API. This endpoint provides you with the data required to do the following:
 
