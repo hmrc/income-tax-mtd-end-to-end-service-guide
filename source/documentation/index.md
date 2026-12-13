@@ -85,6 +85,26 @@ The [API changelog](https://github.com/hmrc/income-tax-mtd-changelog) (GitHub) p
 
 Below is a summary of updates to this service guide.
 
+#### 14 December 2026
+
+Add the following sections:
+
+- Producing Mortgage Evidence(https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/make-updates-at-tax-year-end.html#producing-mortgage-evidence)
+- Submitting Provisional Figures(https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/make-updates-at-tax-year-end.html#submitting-provisional-figures)
+- Additional Information(https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/make-updates-at-tax-year-end.html#additional-information)
+
+Update [Minimum Functionality Standards](https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/how-to-integrate.html#minimum-functionality-standards), [Full end-to-end product](https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/how-to-integrate.html#full-end-to-end-product), and [End of year product](https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/how-to-integrate.html#end-of-year-product) to include the Supplementary Information API
+
+Add/update definitions in the [MTD terminology]((https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/mtd-terminology.html) section for the following:
+
+- charges (new entry)
+- balancing payment
+- digital link (new entry)
+- exempt, exemption
+- partnership income (new entry)
+- payment plan
+- Rent-a-Room relief
+
 #### 15 September 2026
 
 Add the following sections:
