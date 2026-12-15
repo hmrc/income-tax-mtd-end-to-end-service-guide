@@ -1,6 +1,6 @@
 # Making Tax Digital for Income Tax end-to-end service guide
 
-Updated 15 September 2026 (see [changelog](#document-changelog))
+Updated 15 December 2026 (see [changelog](#document-changelog))
 
 <div class="govuk-warning-text warning-icon-fix">
   <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
