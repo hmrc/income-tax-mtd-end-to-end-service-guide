@@ -85,7 +85,7 @@ The [API changelog](https://github.com/hmrc/income-tax-mtd-changelog) (GitHub) p
 
 Below is a summary of updates to this service guide.
 
-#### 14 December 2026
+#### 15 December 2026
 
 Add the following sections:
 

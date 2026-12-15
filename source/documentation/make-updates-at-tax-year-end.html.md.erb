@@ -835,12 +835,8 @@ This functionality can not be used until the tax year has ended. When a user ind
 1. User has provisional figures for a given tax year.  
 2. Software calls the [Create Or Amend Provisional Figures Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/9.0/oas/page#tag/Provisional-Figures-Information/paths/~1individuals~1calculations~1%7Bnino%7D~1provisional-figures~1%7BtaxYear%7D/put)  endpoint  
 3. HMRC validates that the request is not made in-year for the given tax year.  
-4. HMRC checks if the provisional figures indicator is set to true.<br>
-	4.1. Software receives error: The provisional figures indicator must be set to true.<br>  
-	4.2. User sees error in software.<br>
-5. HMRC checks if the expected date is in the future.<br>
-	5.1. Software receives error: The expected date must be in the future.<br>  
-	5.2. User sees error in software.<br>
+4. HMRC checks if the provisional figures indicator is set to true.<br>&#9;4.1. Software receives error: The provisional figures indicator must be set to true.<br>&#9;4.2. User sees error in software.<br>
+5. HMRC checks if the expected date is in the future.<br>&#9;5.1. Software receives error: The expected date must be in the future.<br>&#9;5.2. User sees error in software.<br>
 6. HMRC accepts the submission.   
 7. Software receives a HTTP 204 response.  
 8. User views confirmation that the provisional figures indicator has been set to true.
@@ -860,9 +856,7 @@ If a customer has previously submitted a tax return which includes provisional f
 5. User views submitted data.  
 6. User confirms they now have actual figures.  
 7. Software calls the [Delete Provisional Figures Information](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-calculations-api/9.0/oas/page#tag/Provisional-Figures-Information/paths/~1individuals~1calculations~1%7Bnino%7D~1provisional-figures~1%7BtaxYear%7D/delete) endpoint.  
-8. HMRC checks if the request is outside the amendment window for the given tax year.<br>
-	8.1. Software receives error: The submission was made outside the amendment window.<br>
-	8.2. User sees error in software.<br>
+8. HMRC checks if the request is outside the amendment window for the given tax year.<br>&#9;8.1. Software receives error: The submission was made outside the amendment window.<br>&#9;8.2. User sees error in software.
 9. HMRC deletes the provisional figures record.
 10. Software receives HTTP 204 response – successful deletion.
 11. User updates their figures and submits the amended tax return.
